@@ -1,0 +1,1589 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Engineer Roadmap 2027</title>
+  <meta name="description" content="A simple, structured 2027 AI Engineer Roadmap checklist: 10 topics and 150 essential concepts in order." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --paper: #FFFFFF;
+      --ink: #0F172A;
+      --ink-soft: #334155;
+      --muted: #64748B;
+      --line: #E2E8F0;
+      --line-soft: #EEF2F6;
+      --dark: #0B0D12;
+      --sky: #38BDF8;
+      --sky-dark: #0284C7;
+      --sky-soft: #E0F2FE;
+      --item-bg: #F8FAFC;
+      --done-bg: #F0F9FF;
+      --done-border: #BAE6FD;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+
+    /* Cover Header (matches PDF page 1) */
+    .cover {
+      background: var(--dark);
+      color: #FFFFFF;
+      border-radius: 16px;
+      padding: 36px 34px 28px;
+      margin-bottom: 22px;
+      box-shadow: 0 12px 32px rgba(11, 13, 18, 0.14);
+    }
+    .cover-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--sky);
+      margin-bottom: 10px;
+    }
+    .cover-title {
+      font-family: 'Alegreya', Georgia, serif;
+      font-size: clamp(34px, 6vw, 48px);
+      font-weight: 700;
+      line-height: 1.06;
+      margin-bottom: 12px;
+    }
+    .cover-sub {
+      font-size: 15px;
+      color: #CBD5E1;
+      max-width: 600px;
+      line-height: 1.55;
+    }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .stat-val {
+      font-size: 24px;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+    .stat-val span { color: var(--sky); }
+    .stat-lbl {
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      color: #94A3B8;
+      margin-top: 2px;
+    }
+
+    .progress-bar-wrap {
+      margin-top: 20px;
+    }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: #CBD5E1;
+      margin-bottom: 8px;
+    }
+    .progress-meta strong { color: #FFFFFF; }
+    .progress-track {
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--sky);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      font-family: inherit;
+      transition: transform 0.12s ease, opacity 0.12s ease, background 0.12s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--sky);
+      color: var(--dark);
+    }
+    .btn-primary:hover { opacity: 0.92; }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.14); }
+
+    /* Overview Card */
+    .overview-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 22px 24px 16px;
+      margin-bottom: 22px;
+    }
+    .toc-heading {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      text-transform: uppercase;
+      padding-bottom: 10px;
+      border-bottom: 1.5px solid var(--line);
+      margin-bottom: 6px;
+    }
+    .toc-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 10px;
+      border-bottom: 1px solid #F1F5F9;
+      text-decoration: none;
+      color: inherit;
+      border-radius: 8px;
+      transition: background 0.12s ease;
+    }
+    .toc-row:hover { background: #F8FAFC; }
+    .toc-row:last-child { border-bottom: none; }
+    .toc-num {
+      width: 34px; height: 28px;
+      border-radius: 7px;
+      background: var(--sky-soft);
+      color: var(--sky-dark);
+      font-size: 12.5px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .toc-title {
+      flex: 1;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .toc-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #F8FAFC;
+      border: 1px solid var(--line);
+    }
+    .toc-count {
+      min-width: 56px;
+      text-align: right;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      font-variant-numeric: tabular-nums;
+    }
+    .how-box {
+      margin-top: 14px;
+      padding: 13px 16px;
+      border-radius: 10px;
+      background: #F8FAFC;
+      border: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--ink-soft);
+    }
+
+    /* Topic Checklist Cards */
+    .topic-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 24px 24px 22px;
+      margin-bottom: 18px;
+      scroll-margin-top: 18px;
+    }
+    .t-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1.5px solid var(--line);
+    }
+    .t-num {
+      width: 46px; height: 46px;
+      border-radius: 11px;
+      background: var(--dark);
+      color: var(--sky);
+      font-size: 19px;
+      font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .t-meta { flex: 1; min-width: 0; }
+    .t-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--sky-dark);
+      margin-bottom: 2px;
+    }
+    .t-title {
+      font-family: 'Alegreya', Georgia, serif;
+      font-size: 27px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+    .t-progress {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      background: #F8FAFC;
+      border: 1px solid var(--line);
+      padding: 5px 12px;
+      border-radius: 999px;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .items-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px 16px;
+    }
+    .item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 9px;
+      background: var(--item-bg);
+      border: 1px solid var(--line-soft);
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+    .item:hover { border-color: #CBD5E1; }
+    .item input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .check {
+      width: 16px; height: 16px;
+      border-radius: 4px;
+      border: 1.6px solid #94A3B8;
+      background: #FFFFFF;
+      flex-shrink: 0;
+      position: relative;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+    .item input:checked + .check {
+      background: var(--sky-dark);
+      border-color: var(--sky-dark);
+    }
+    .item input:checked + .check::after {
+      content: "";
+      position: absolute;
+      left: 4.5px; top: 1.5px;
+      width: 4px; height: 8px;
+      border: solid #FFFFFF;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+    .item:has(input:checked) {
+      background: var(--done-bg);
+      border-color: var(--done-border);
+    }
+    .item:has(input:checked) .lbl {
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+    .idx {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--sky-dark);
+      width: 20px;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .lbl {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #1E293B;
+      line-height: 1.25;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+      padding-top: 12px;
+    }
+
+    /* Mobile tweaks */
+    @media (max-width: 640px) {
+      .cover { padding: 26px 20px 22px; }
+      .items-grid { grid-template-columns: 1fr; }
+      .toc-tag { display: none; }
+      .t-progress { display: none; }
+      .topic-card { padding: 20px 16px; }
+      .overview-card { padding: 18px 14px; }
+    }
+
+    /* Clean PDF print layout matching AI_Engineer_Roadmap_2027.pdf */
+    @media print {
+      body { background: #FFFFFF; }
+      .container { max-width: 100%; padding: 0; }
+      .actions, .progress-bar-wrap { display: none !important; }
+      .cover {
+        box-shadow: none;
+        break-after: page;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .overview-card { border: none; padding: 0; break-after: page; }
+      .topic-card {
+        break-inside: avoid;
+        margin-bottom: 18px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .item {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="cover">
+      <div class="cover-kicker">2027 EDITION &middot; COMPLETE STUDY CHECKLIST</div>
+      <h1 class="cover-title">AI Engineer Roadmap</h1>
+      <p class="cover-sub">A simple, structured guide covering every topic and concept from Python &amp; backend foundations to agents, MCP, evaluation, security, fine-tuning, and production deployment.</p>
+
+      <div class="stats-row">
+        <div>
+          <div class="stat-val"><span>10</span></div>
+          <div class="stat-lbl">TOPICS</div>
+        </div>
+        <div>
+          <div class="stat-val"><span>150</span></div>
+          <div class="stat-lbl">CONCEPTS</div>
+        </div>
+        <div>
+          <div class="stat-val">01 &rarr; 10</div>
+          <div class="stat-lbl">LEARNING ORDER</div>
+        </div>
+      </div>
+
+      <div class="progress-bar-wrap">
+        <div class="progress-meta">
+          <span>Your progress (saved in browser)</span>
+          <span><strong id="done-total">0</strong> / 150 (<span id="done-pct">0%</span>)</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <a class="btn btn-primary" href="AI_Engineer_Roadmap_2027.pdf" download>Download PDF</a>
+        <button class="btn btn-ghost" type="button" onclick="window.print()">Print / Save PDF</button>
+        <button class="btn btn-ghost" type="button" id="reset-btn">Reset Checklist</button>
+      </div>
+    </header>
+
+    <section class="overview-card">
+      <div class="toc-heading">Roadmap Overview</div>
+      
+      <a class="toc-row" href="#topic-01">
+        <span class="toc-num">01</span>
+        <span class="toc-title">Python &amp; Backend</span>
+        <span class="toc-tag">Foundation</span>
+        <span class="toc-count" data-topic-count="01">0/15</span>
+      </a>
+      <a class="toc-row" href="#topic-02">
+        <span class="toc-num">02</span>
+        <span class="toc-title">How LLMs Work</span>
+        <span class="toc-tag">Core Model</span>
+        <span class="toc-count" data-topic-count="02">0/15</span>
+      </a>
+      <a class="toc-row" href="#topic-03">
+        <span class="toc-num">03</span>
+        <span class="toc-title">LLM APIs &amp; Context</span>
+        <span class="toc-tag">Integration</span>
+        <span class="toc-count" data-topic-count="03">0/15</span>
+      </a>
+      <a class="toc-row" href="#topic-04">
+        <span class="toc-num">04</span>
+        <span class="toc-title">RAG</span>
+        <span class="toc-tag">Retrieval</span>
+        <span class="toc-count" data-topic-count="04">0/15</span>
+      </a>
+      <a class="toc-row" href="#topic-05">
+        <span class="toc-num">05</span>
+        <span class="toc-title">AI Agents</span>
+        <span class="toc-tag">Autonomy</span>
+        <span class="toc-count" data-topic-count="05">0/15</span>
+      </a>
+      <a class="toc-row" href="#topic-06">
+        <span class="toc-num">06</span>
+        <span class="toc-title">Agentic &amp; Multi-Agent</span>
+        <span class="toc-tag">Orchestration</span>
+        <span class="toc-count" data-topic-count="06">0/15</span>
+      </a>
+      <a class="toc-row" href="#topic-07">
+        <span class="toc-num">07</span>
+        <span class="toc-title">MCP</span>
+        <span class="toc-tag">Protocol</span>
+        <span class="toc-count" data-topic-count="07">0/15</span>
+      </a>
+      <a class="toc-row" href="#topic-08">
+        <span class="toc-num">08</span>
+        <span class="toc-title">Evals &amp; Observability</span>
+        <span class="toc-tag">Quality</span>
+        <span class="toc-count" data-topic-count="08">0/15</span>
+      </a>
+      <a class="toc-row" href="#topic-09">
+        <span class="toc-num">09</span>
+        <span class="toc-title">Security &amp; Guardrails</span>
+        <span class="toc-tag">Safety</span>
+        <span class="toc-count" data-topic-count="09">0/15</span>
+      </a>
+      <a class="toc-row" href="#topic-10">
+        <span class="toc-num">10</span>
+        <span class="toc-title">Fine-tuning, Serving &amp; Cloud</span>
+        <span class="toc-tag">Scale</span>
+        <span class="toc-count" data-topic-count="10">0/15</span>
+      </a>
+      <div class="how-box">
+        <strong>How to use this checklist:</strong> Follow the topics in order from <strong>01 to 10</strong>. Build one small project at the end of each topic, and check off every concept once you can explain and implement it yourself.
+      </div>
+    </section>
+
+    
+    <section class="topic-card" id="topic-01">
+      <div class="t-head">
+        <div class="t-num">01</div>
+        <div class="t-meta">
+          <div class="t-tag">FOUNDATION &middot; 15 CONCEPTS</div>
+          <h2 class="t-title">Python &amp; Backend</h2>
+        </div>
+        <div class="t-progress" data-topic-badge="01">0 / 15</div>
+      </div>
+      <div class="items-grid">
+        
+        <label class="item" for="t01-c01">
+          <input type="checkbox" id="t01-c01" data-topic="01" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">01</span>
+          <span class="lbl">Python</span>
+        </label>
+        <label class="item" for="t01-c02">
+          <input type="checkbox" id="t01-c02" data-topic="01" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">02</span>
+          <span class="lbl">uv &amp; Virtual Envs</span>
+        </label>
+        <label class="item" for="t01-c03">
+          <input type="checkbox" id="t01-c03" data-topic="01" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">03</span>
+          <span class="lbl">async / await</span>
+        </label>
+        <label class="item" for="t01-c04">
+          <input type="checkbox" id="t01-c04" data-topic="01" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">04</span>
+          <span class="lbl">Pydantic</span>
+        </label>
+        <label class="item" for="t01-c05">
+          <input type="checkbox" id="t01-c05" data-topic="01" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">05</span>
+          <span class="lbl">SQL</span>
+        </label>
+        <label class="item" for="t01-c06">
+          <input type="checkbox" id="t01-c06" data-topic="01" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">06</span>
+          <span class="lbl">PostgreSQL</span>
+        </label>
+        <label class="item" for="t01-c07">
+          <input type="checkbox" id="t01-c07" data-topic="01" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">07</span>
+          <span class="lbl">REST APIs &amp; JSON</span>
+        </label>
+        <label class="item" for="t01-c08">
+          <input type="checkbox" id="t01-c08" data-topic="01" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">08</span>
+          <span class="lbl">FastAPI</span>
+        </label>
+        <label class="item" for="t01-c09">
+          <input type="checkbox" id="t01-c09" data-topic="01" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">09</span>
+          <span class="lbl">SSE Streaming</span>
+        </label>
+        <label class="item" for="t01-c10">
+          <input type="checkbox" id="t01-c10" data-topic="01" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">10</span>
+          <span class="lbl">Git &amp; GitHub</span>
+        </label>
+        <label class="item" for="t01-c11">
+          <input type="checkbox" id="t01-c11" data-topic="01" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">11</span>
+          <span class="lbl">Docker</span>
+        </label>
+        <label class="item" for="t01-c12">
+          <input type="checkbox" id="t01-c12" data-topic="01" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">12</span>
+          <span class="lbl">Linux &amp; Terminal</span>
+        </label>
+        <label class="item" for="t01-c13">
+          <input type="checkbox" id="t01-c13" data-topic="01" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">13</span>
+          <span class="lbl">Row-Level Security</span>
+        </label>
+        <label class="item" for="t01-c14">
+          <input type="checkbox" id="t01-c14" data-topic="01" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">14</span>
+          <span class="lbl">Auth, Quotas &amp; Rate Limits</span>
+        </label>
+        <label class="item" for="t01-c15">
+          <input type="checkbox" id="t01-c15" data-topic="01" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">15</span>
+          <span class="lbl">Idempotency Keys</span>
+        </label>
+      </div>
+    </section>
+    <section class="topic-card" id="topic-02">
+      <div class="t-head">
+        <div class="t-num">02</div>
+        <div class="t-meta">
+          <div class="t-tag">CORE MODEL &middot; 15 CONCEPTS</div>
+          <h2 class="t-title">How LLMs Work</h2>
+        </div>
+        <div class="t-progress" data-topic-badge="02">0 / 15</div>
+      </div>
+      <div class="items-grid">
+        
+        <label class="item" for="t02-c01">
+          <input type="checkbox" id="t02-c01" data-topic="02" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">01</span>
+          <span class="lbl">Next-Token Prediction</span>
+        </label>
+        <label class="item" for="t02-c02">
+          <input type="checkbox" id="t02-c02" data-topic="02" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">02</span>
+          <span class="lbl">Tokenization</span>
+        </label>
+        <label class="item" for="t02-c03">
+          <input type="checkbox" id="t02-c03" data-topic="02" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">03</span>
+          <span class="lbl">Indic Token Cost</span>
+        </label>
+        <label class="item" for="t02-c04">
+          <input type="checkbox" id="t02-c04" data-topic="02" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">04</span>
+          <span class="lbl">Embeddings</span>
+        </label>
+        <label class="item" for="t02-c05">
+          <input type="checkbox" id="t02-c05" data-topic="02" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">05</span>
+          <span class="lbl">Cosine Similarity</span>
+        </label>
+        <label class="item" for="t02-c06">
+          <input type="checkbox" id="t02-c06" data-topic="02" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">06</span>
+          <span class="lbl">Bi- vs Cross-Encoders</span>
+        </label>
+        <label class="item" for="t02-c07">
+          <input type="checkbox" id="t02-c07" data-topic="02" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">07</span>
+          <span class="lbl">Self-Attention</span>
+        </label>
+        <label class="item" for="t02-c08">
+          <input type="checkbox" id="t02-c08" data-topic="02" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">08</span>
+          <span class="lbl">Transformer</span>
+        </label>
+        <label class="item" for="t02-c09">
+          <input type="checkbox" id="t02-c09" data-topic="02" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">09</span>
+          <span class="lbl">KV Cache</span>
+        </label>
+        <label class="item" for="t02-c10">
+          <input type="checkbox" id="t02-c10" data-topic="02" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">10</span>
+          <span class="lbl">Mixture of Experts</span>
+        </label>
+        <label class="item" for="t02-c11">
+          <input type="checkbox" id="t02-c11" data-topic="02" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">11</span>
+          <span class="lbl">Temperature</span>
+        </label>
+        <label class="item" for="t02-c12">
+          <input type="checkbox" id="t02-c12" data-topic="02" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">12</span>
+          <span class="lbl">Top-p &amp; Top-k</span>
+        </label>
+        <label class="item" for="t02-c13">
+          <input type="checkbox" id="t02-c13" data-topic="02" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">13</span>
+          <span class="lbl">SFT, RLHF &amp; DPO</span>
+        </label>
+        <label class="item" for="t02-c14">
+          <input type="checkbox" id="t02-c14" data-topic="02" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">14</span>
+          <span class="lbl">Hallucination</span>
+        </label>
+        <label class="item" for="t02-c15">
+          <input type="checkbox" id="t02-c15" data-topic="02" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">15</span>
+          <span class="lbl">Precision &amp; Recall</span>
+        </label>
+      </div>
+    </section>
+    <section class="topic-card" id="topic-03">
+      <div class="t-head">
+        <div class="t-num">03</div>
+        <div class="t-meta">
+          <div class="t-tag">INTEGRATION &middot; 15 CONCEPTS</div>
+          <h2 class="t-title">LLM APIs &amp; Context</h2>
+        </div>
+        <div class="t-progress" data-topic-badge="03">0 / 15</div>
+      </div>
+      <div class="items-grid">
+        
+        <label class="item" for="t03-c01">
+          <input type="checkbox" id="t03-c01" data-topic="03" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">01</span>
+          <span class="lbl">OpenAI SDK</span>
+        </label>
+        <label class="item" for="t03-c02">
+          <input type="checkbox" id="t03-c02" data-topic="03" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">02</span>
+          <span class="lbl">Claude SDK</span>
+        </label>
+        <label class="item" for="t03-c03">
+          <input type="checkbox" id="t03-c03" data-topic="03" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">03</span>
+          <span class="lbl">Streaming Responses</span>
+        </label>
+        <label class="item" for="t03-c04">
+          <input type="checkbox" id="t03-c04" data-topic="03" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">04</span>
+          <span class="lbl">Structured Output</span>
+        </label>
+        <label class="item" for="t03-c05">
+          <input type="checkbox" id="t03-c05" data-topic="03" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">05</span>
+          <span class="lbl">Tool Calling</span>
+        </label>
+        <label class="item" for="t03-c06">
+          <input type="checkbox" id="t03-c06" data-topic="03" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">06</span>
+          <span class="lbl">Retries &amp; Backoff</span>
+        </label>
+        <label class="item" for="t03-c07">
+          <input type="checkbox" id="t03-c07" data-topic="03" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">07</span>
+          <span class="lbl">Prompt Caching</span>
+        </label>
+        <label class="item" for="t03-c08">
+          <input type="checkbox" id="t03-c08" data-topic="03" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">08</span>
+          <span class="lbl">Token Cost Maths</span>
+        </label>
+        <label class="item" for="t03-c09">
+          <input type="checkbox" id="t03-c09" data-topic="03" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">09</span>
+          <span class="lbl">LiteLLM Fallbacks</span>
+        </label>
+        <label class="item" for="t03-c10">
+          <input type="checkbox" id="t03-c10" data-topic="03" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">10</span>
+          <span class="lbl">Ollama Local Models</span>
+        </label>
+        <label class="item" for="t03-c11">
+          <input type="checkbox" id="t03-c11" data-topic="03" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">11</span>
+          <span class="lbl">Prompts &amp; Few-Shot</span>
+        </label>
+        <label class="item" for="t03-c12">
+          <input type="checkbox" id="t03-c12" data-topic="03" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">12</span>
+          <span class="lbl">Context Engineering</span>
+        </label>
+        <label class="item" for="t03-c13">
+          <input type="checkbox" id="t03-c13" data-topic="03" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">13</span>
+          <span class="lbl">Token Budgeting</span>
+        </label>
+        <label class="item" for="t03-c14">
+          <input type="checkbox" id="t03-c14" data-topic="03" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">14</span>
+          <span class="lbl">Lost in the Middle</span>
+        </label>
+        <label class="item" for="t03-c15">
+          <input type="checkbox" id="t03-c15" data-topic="03" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">15</span>
+          <span class="lbl">Conversation Memory</span>
+        </label>
+      </div>
+    </section>
+    <section class="topic-card" id="topic-04">
+      <div class="t-head">
+        <div class="t-num">04</div>
+        <div class="t-meta">
+          <div class="t-tag">RETRIEVAL &middot; 15 CONCEPTS</div>
+          <h2 class="t-title">RAG</h2>
+        </div>
+        <div class="t-progress" data-topic-badge="04">0 / 15</div>
+      </div>
+      <div class="items-grid">
+        
+        <label class="item" for="t04-c01">
+          <input type="checkbox" id="t04-c01" data-topic="04" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">01</span>
+          <span class="lbl">PDF Parsing (PyMuPDF)</span>
+        </label>
+        <label class="item" for="t04-c02">
+          <input type="checkbox" id="t04-c02" data-topic="04" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">02</span>
+          <span class="lbl">OCR for Scans</span>
+        </label>
+        <label class="item" for="t04-c03">
+          <input type="checkbox" id="t04-c03" data-topic="04" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">03</span>
+          <span class="lbl">Chunking</span>
+        </label>
+        <label class="item" for="t04-c04">
+          <input type="checkbox" id="t04-c04" data-topic="04" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">04</span>
+          <span class="lbl">Contextual Retrieval</span>
+        </label>
+        <label class="item" for="t04-c05">
+          <input type="checkbox" id="t04-c05" data-topic="04" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">05</span>
+          <span class="lbl">Embedding Models</span>
+        </label>
+        <label class="item" for="t04-c06">
+          <input type="checkbox" id="t04-c06" data-topic="04" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">06</span>
+          <span class="lbl">pgvector &amp; HNSW</span>
+        </label>
+        <label class="item" for="t04-c07">
+          <input type="checkbox" id="t04-c07" data-topic="04" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">07</span>
+          <span class="lbl">Index Freshness</span>
+        </label>
+        <label class="item" for="t04-c08">
+          <input type="checkbox" id="t04-c08" data-topic="04" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">08</span>
+          <span class="lbl">BM25 Keyword Search</span>
+        </label>
+        <label class="item" for="t04-c09">
+          <input type="checkbox" id="t04-c09" data-topic="04" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">09</span>
+          <span class="lbl">Hybrid Search + RRF</span>
+        </label>
+        <label class="item" for="t04-c10">
+          <input type="checkbox" id="t04-c10" data-topic="04" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">10</span>
+          <span class="lbl">Cross-Encoder Reranking</span>
+        </label>
+        <label class="item" for="t04-c11">
+          <input type="checkbox" id="t04-c11" data-topic="04" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">11</span>
+          <span class="lbl">Per-User Access Filters</span>
+        </label>
+        <label class="item" for="t04-c12">
+          <input type="checkbox" id="t04-c12" data-topic="04" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">12</span>
+          <span class="lbl">Hindi &amp; Hinglish Search</span>
+        </label>
+        <label class="item" for="t04-c13">
+          <input type="checkbox" id="t04-c13" data-topic="04" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">13</span>
+          <span class="lbl">Query Rewriting &amp; HyDE</span>
+        </label>
+        <label class="item" for="t04-c14">
+          <input type="checkbox" id="t04-c14" data-topic="04" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">14</span>
+          <span class="lbl">Grounding &amp; Refusal</span>
+        </label>
+        <label class="item" for="t04-c15">
+          <input type="checkbox" id="t04-c15" data-topic="04" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">15</span>
+          <span class="lbl">LangChain &amp; LlamaIndex</span>
+        </label>
+      </div>
+    </section>
+    <section class="topic-card" id="topic-05">
+      <div class="t-head">
+        <div class="t-num">05</div>
+        <div class="t-meta">
+          <div class="t-tag">AUTONOMY &middot; 15 CONCEPTS</div>
+          <h2 class="t-title">AI Agents</h2>
+        </div>
+        <div class="t-progress" data-topic-badge="05">0 / 15</div>
+      </div>
+      <div class="items-grid">
+        
+        <label class="item" for="t05-c01">
+          <input type="checkbox" id="t05-c01" data-topic="05" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">01</span>
+          <span class="lbl">Agent vs Workflow</span>
+        </label>
+        <label class="item" for="t05-c02">
+          <input type="checkbox" id="t05-c02" data-topic="05" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">02</span>
+          <span class="lbl">The Agent Loop</span>
+        </label>
+        <label class="item" for="t05-c03">
+          <input type="checkbox" id="t05-c03" data-topic="05" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">03</span>
+          <span class="lbl">Tool Design</span>
+        </label>
+        <label class="item" for="t05-c04">
+          <input type="checkbox" id="t05-c04" data-topic="05" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">04</span>
+          <span class="lbl">Dynamic Tool Loading</span>
+        </label>
+        <label class="item" for="t05-c05">
+          <input type="checkbox" id="t05-c05" data-topic="05" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">05</span>
+          <span class="lbl">Parallel Tool Calls</span>
+        </label>
+        <label class="item" for="t05-c06">
+          <input type="checkbox" id="t05-c06" data-topic="05" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">06</span>
+          <span class="lbl">Step &amp; Cost Limits</span>
+        </label>
+        <label class="item" for="t05-c07">
+          <input type="checkbox" id="t05-c07" data-topic="05" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">07</span>
+          <span class="lbl">Agent Failure Modes</span>
+        </label>
+        <label class="item" for="t05-c08">
+          <input type="checkbox" id="t05-c08" data-topic="05" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">08</span>
+          <span class="lbl">Compounding Errors</span>
+        </label>
+        <label class="item" for="t05-c09">
+          <input type="checkbox" id="t05-c09" data-topic="05" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">09</span>
+          <span class="lbl">Reliability Controls</span>
+        </label>
+        <label class="item" for="t05-c10">
+          <input type="checkbox" id="t05-c10" data-topic="05" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">10</span>
+          <span class="lbl">Step Logging</span>
+        </label>
+        <label class="item" for="t05-c11">
+          <input type="checkbox" id="t05-c11" data-topic="05" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">11</span>
+          <span class="lbl">Checkpoint &amp; Resume</span>
+        </label>
+        <label class="item" for="t05-c12">
+          <input type="checkbox" id="t05-c12" data-topic="05" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">12</span>
+          <span class="lbl">Human-in-the-Loop</span>
+        </label>
+        <label class="item" for="t05-c13">
+          <input type="checkbox" id="t05-c13" data-topic="05" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">13</span>
+          <span class="lbl">When to Split Agents</span>
+        </label>
+        <label class="item" for="t05-c14">
+          <input type="checkbox" id="t05-c14" data-topic="05" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">14</span>
+          <span class="lbl">LangGraph</span>
+        </label>
+        <label class="item" for="t05-c15">
+          <input type="checkbox" id="t05-c15" data-topic="05" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">15</span>
+          <span class="lbl">Postgres Checkpointer</span>
+        </label>
+      </div>
+    </section>
+    <section class="topic-card" id="topic-06">
+      <div class="t-head">
+        <div class="t-num">06</div>
+        <div class="t-meta">
+          <div class="t-tag">ORCHESTRATION &middot; 15 CONCEPTS</div>
+          <h2 class="t-title">Agentic &amp; Multi-Agent</h2>
+        </div>
+        <div class="t-progress" data-topic-badge="06">0 / 15</div>
+      </div>
+      <div class="items-grid">
+        
+        <label class="item" for="t06-c01">
+          <input type="checkbox" id="t06-c01" data-topic="06" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">01</span>
+          <span class="lbl">Autonomy Levels</span>
+        </label>
+        <label class="item" for="t06-c02">
+          <input type="checkbox" id="t06-c02" data-topic="06" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">02</span>
+          <span class="lbl">Per-Action Approval</span>
+        </label>
+        <label class="item" for="t06-c03">
+          <input type="checkbox" id="t06-c03" data-topic="06" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">03</span>
+          <span class="lbl">Gate, Router, Vote</span>
+        </label>
+        <label class="item" for="t06-c04">
+          <input type="checkbox" id="t06-c04" data-topic="06" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">04</span>
+          <span class="lbl">Plans as Data</span>
+        </label>
+        <label class="item" for="t06-c05">
+          <input type="checkbox" id="t06-c05" data-topic="06" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">05</span>
+          <span class="lbl">DAG Execution</span>
+        </label>
+        <label class="item" for="t06-c06">
+          <input type="checkbox" id="t06-c06" data-topic="06" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">06</span>
+          <span class="lbl">Replanning</span>
+        </label>
+        <label class="item" for="t06-c07">
+          <input type="checkbox" id="t06-c07" data-topic="06" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">07</span>
+          <span class="lbl">Reflection</span>
+        </label>
+        <label class="item" for="t06-c08">
+          <input type="checkbox" id="t06-c08" data-topic="06" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">08</span>
+          <span class="lbl">Evaluator-Optimizer</span>
+        </label>
+        <label class="item" for="t06-c09">
+          <input type="checkbox" id="t06-c09" data-topic="06" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">09</span>
+          <span class="lbl">Long-Running Agents</span>
+        </label>
+        <label class="item" for="t06-c10">
+          <input type="checkbox" id="t06-c10" data-topic="06" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">10</span>
+          <span class="lbl">Progress Files &amp; Memory</span>
+        </label>
+        <label class="item" for="t06-c11">
+          <input type="checkbox" id="t06-c11" data-topic="06" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">11</span>
+          <span class="lbl">Manager vs Handoff</span>
+        </label>
+        <label class="item" for="t06-c12">
+          <input type="checkbox" id="t06-c12" data-topic="06" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">12</span>
+          <span class="lbl">Merging Parallel Work</span>
+        </label>
+        <label class="item" for="t06-c13">
+          <input type="checkbox" id="t06-c13" data-topic="06" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">13</span>
+          <span class="lbl">Guards Across Handoffs</span>
+        </label>
+        <label class="item" for="t06-c14">
+          <input type="checkbox" id="t06-c14" data-topic="06" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">14</span>
+          <span class="lbl">Resume Safety</span>
+        </label>
+        <label class="item" for="t06-c15">
+          <input type="checkbox" id="t06-c15" data-topic="06" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">15</span>
+          <span class="lbl">pass^k Reliability</span>
+        </label>
+      </div>
+    </section>
+    <section class="topic-card" id="topic-07">
+      <div class="t-head">
+        <div class="t-num">07</div>
+        <div class="t-meta">
+          <div class="t-tag">PROTOCOL &middot; 15 CONCEPTS</div>
+          <h2 class="t-title">MCP</h2>
+        </div>
+        <div class="t-progress" data-topic-badge="07">0 / 15</div>
+      </div>
+      <div class="items-grid">
+        
+        <label class="item" for="t07-c01">
+          <input type="checkbox" id="t07-c01" data-topic="07" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">01</span>
+          <span class="lbl">Why MCP: N x M</span>
+        </label>
+        <label class="item" for="t07-c02">
+          <input type="checkbox" id="t07-c02" data-topic="07" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">02</span>
+          <span class="lbl">Host, Client, Server</span>
+        </label>
+        <label class="item" for="t07-c03">
+          <input type="checkbox" id="t07-c03" data-topic="07" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">03</span>
+          <span class="lbl">Tools</span>
+        </label>
+        <label class="item" for="t07-c04">
+          <input type="checkbox" id="t07-c04" data-topic="07" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">04</span>
+          <span class="lbl">Resources</span>
+        </label>
+        <label class="item" for="t07-c05">
+          <input type="checkbox" id="t07-c05" data-topic="07" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">05</span>
+          <span class="lbl">Prompts</span>
+        </label>
+        <label class="item" for="t07-c06">
+          <input type="checkbox" id="t07-c06" data-topic="07" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">06</span>
+          <span class="lbl">stdio Transport</span>
+        </label>
+        <label class="item" for="t07-c07">
+          <input type="checkbox" id="t07-c07" data-topic="07" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">07</span>
+          <span class="lbl">Streamable HTTP</span>
+        </label>
+        <label class="item" for="t07-c08">
+          <input type="checkbox" id="t07-c08" data-topic="07" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">08</span>
+          <span class="lbl">OAuth &amp; Token Checks</span>
+        </label>
+        <label class="item" for="t07-c09">
+          <input type="checkbox" id="t07-c09" data-topic="07" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">09</span>
+          <span class="lbl">Build an MCP Server</span>
+        </label>
+        <label class="item" for="t07-c10">
+          <input type="checkbox" id="t07-c10" data-topic="07" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">10</span>
+          <span class="lbl">MCP Client in an Agent</span>
+        </label>
+        <label class="item" for="t07-c11">
+          <input type="checkbox" id="t07-c11" data-topic="07" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">11</span>
+          <span class="lbl">Tenant Scoping</span>
+        </label>
+        <label class="item" for="t07-c12">
+          <input type="checkbox" id="t07-c12" data-topic="07" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">12</span>
+          <span class="lbl">Intent-Shaped Tools</span>
+        </label>
+        <label class="item" for="t07-c13">
+          <input type="checkbox" id="t07-c13" data-topic="07" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">13</span>
+          <span class="lbl">Remote MCP Servers</span>
+        </label>
+        <label class="item" for="t07-c14">
+          <input type="checkbox" id="t07-c14" data-topic="07" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">14</span>
+          <span class="lbl">Versioning &amp; Publishing</span>
+        </label>
+        <label class="item" for="t07-c15">
+          <input type="checkbox" id="t07-c15" data-topic="07" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">15</span>
+          <span class="lbl">Tool Poisoning</span>
+        </label>
+      </div>
+    </section>
+    <section class="topic-card" id="topic-08">
+      <div class="t-head">
+        <div class="t-num">08</div>
+        <div class="t-meta">
+          <div class="t-tag">QUALITY &middot; 15 CONCEPTS</div>
+          <h2 class="t-title">Evals &amp; Observability</h2>
+        </div>
+        <div class="t-progress" data-topic-badge="08">0 / 15</div>
+      </div>
+      <div class="items-grid">
+        
+        <label class="item" for="t08-c01">
+          <input type="checkbox" id="t08-c01" data-topic="08" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">01</span>
+          <span class="lbl">Golden Datasets</span>
+        </label>
+        <label class="item" for="t08-c02">
+          <input type="checkbox" id="t08-c02" data-topic="08" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">02</span>
+          <span class="lbl">Deterministic Scoring</span>
+        </label>
+        <label class="item" for="t08-c03">
+          <input type="checkbox" id="t08-c03" data-topic="08" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">03</span>
+          <span class="lbl">LLM-as-Judge</span>
+        </label>
+        <label class="item" for="t08-c04">
+          <input type="checkbox" id="t08-c04" data-topic="08" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">04</span>
+          <span class="lbl">Judge Bias</span>
+        </label>
+        <label class="item" for="t08-c05">
+          <input type="checkbox" id="t08-c05" data-topic="08" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">05</span>
+          <span class="lbl">Judge Calibration</span>
+        </label>
+        <label class="item" for="t08-c06">
+          <input type="checkbox" id="t08-c06" data-topic="08" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">06</span>
+          <span class="lbl">Human Annotation</span>
+        </label>
+        <label class="item" for="t08-c07">
+          <input type="checkbox" id="t08-c07" data-topic="08" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">07</span>
+          <span class="lbl">Significance Tests</span>
+        </label>
+        <label class="item" for="t08-c08">
+          <input type="checkbox" id="t08-c08" data-topic="08" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">08</span>
+          <span class="lbl">Faithfulness &amp; Recall</span>
+        </label>
+        <label class="item" for="t08-c09">
+          <input type="checkbox" id="t08-c09" data-topic="08" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">09</span>
+          <span class="lbl">Evals in CI</span>
+        </label>
+        <label class="item" for="t08-c10">
+          <input type="checkbox" id="t08-c10" data-topic="08" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">10</span>
+          <span class="lbl">OpenTelemetry Traces</span>
+        </label>
+        <label class="item" for="t08-c11">
+          <input type="checkbox" id="t08-c11" data-topic="08" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">11</span>
+          <span class="lbl">Arize Phoenix</span>
+        </label>
+        <label class="item" for="t08-c12">
+          <input type="checkbox" id="t08-c12" data-topic="08" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">12</span>
+          <span class="lbl">Ragas</span>
+        </label>
+        <label class="item" for="t08-c13">
+          <input type="checkbox" id="t08-c13" data-topic="08" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">13</span>
+          <span class="lbl">DeepEval</span>
+        </label>
+        <label class="item" for="t08-c14">
+          <input type="checkbox" id="t08-c14" data-topic="08" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">14</span>
+          <span class="lbl">promptfoo</span>
+        </label>
+        <label class="item" for="t08-c15">
+          <input type="checkbox" id="t08-c15" data-topic="08" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">15</span>
+          <span class="lbl">Experiment Tracking</span>
+        </label>
+      </div>
+    </section>
+    <section class="topic-card" id="topic-09">
+      <div class="t-head">
+        <div class="t-num">09</div>
+        <div class="t-meta">
+          <div class="t-tag">SAFETY &middot; 15 CONCEPTS</div>
+          <h2 class="t-title">Security &amp; Guardrails</h2>
+        </div>
+        <div class="t-progress" data-topic-badge="09">0 / 15</div>
+      </div>
+      <div class="items-grid">
+        
+        <label class="item" for="t09-c01">
+          <input type="checkbox" id="t09-c01" data-topic="09" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">01</span>
+          <span class="lbl">OWASP LLM Top 10</span>
+        </label>
+        <label class="item" for="t09-c02">
+          <input type="checkbox" id="t09-c02" data-topic="09" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">02</span>
+          <span class="lbl">Prompt Injection</span>
+        </label>
+        <label class="item" for="t09-c03">
+          <input type="checkbox" id="t09-c03" data-topic="09" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">03</span>
+          <span class="lbl">Indirect Injection</span>
+        </label>
+        <label class="item" for="t09-c04">
+          <input type="checkbox" id="t09-c04" data-topic="09" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">04</span>
+          <span class="lbl">Lethal Trifecta</span>
+        </label>
+        <label class="item" for="t09-c05">
+          <input type="checkbox" id="t09-c05" data-topic="09" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">05</span>
+          <span class="lbl">Tool Composition Risk</span>
+        </label>
+        <label class="item" for="t09-c06">
+          <input type="checkbox" id="t09-c06" data-topic="09" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">06</span>
+          <span class="lbl">Excessive Agency</span>
+        </label>
+        <label class="item" for="t09-c07">
+          <input type="checkbox" id="t09-c07" data-topic="09" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">07</span>
+          <span class="lbl">Least Privilege</span>
+        </label>
+        <label class="item" for="t09-c08">
+          <input type="checkbox" id="t09-c08" data-topic="09" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">08</span>
+          <span class="lbl">Sandboxing &amp; Egress</span>
+        </label>
+        <label class="item" for="t09-c09">
+          <input type="checkbox" id="t09-c09" data-topic="09" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">09</span>
+          <span class="lbl">Human Approval Gates</span>
+        </label>
+        <label class="item" for="t09-c10">
+          <input type="checkbox" id="t09-c10" data-topic="09" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">10</span>
+          <span class="lbl">Dual-LLM Pattern</span>
+        </label>
+        <label class="item" for="t09-c11">
+          <input type="checkbox" id="t09-c11" data-topic="09" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">11</span>
+          <span class="lbl">PII in Traces</span>
+        </label>
+        <label class="item" for="t09-c12">
+          <input type="checkbox" id="t09-c12" data-topic="09" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">12</span>
+          <span class="lbl">Presidio</span>
+        </label>
+        <label class="item" for="t09-c13">
+          <input type="checkbox" id="t09-c13" data-topic="09" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">13</span>
+          <span class="lbl">Red Teaming</span>
+        </label>
+        <label class="item" for="t09-c14">
+          <input type="checkbox" id="t09-c14" data-topic="09" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">14</span>
+          <span class="lbl">Attack Success Rate</span>
+        </label>
+        <label class="item" for="t09-c15">
+          <input type="checkbox" id="t09-c15" data-topic="09" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">15</span>
+          <span class="lbl">DPDP Act 2023</span>
+        </label>
+      </div>
+    </section>
+    <section class="topic-card" id="topic-10">
+      <div class="t-head">
+        <div class="t-num">10</div>
+        <div class="t-meta">
+          <div class="t-tag">SCALE &middot; 15 CONCEPTS</div>
+          <h2 class="t-title">Fine-tuning, Serving &amp; Cloud</h2>
+        </div>
+        <div class="t-progress" data-topic-badge="10">0 / 15</div>
+      </div>
+      <div class="items-grid">
+        
+        <label class="item" for="t10-c01">
+          <input type="checkbox" id="t10-c01" data-topic="10" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">01</span>
+          <span class="lbl">When to Fine-tune</span>
+        </label>
+        <label class="item" for="t10-c02">
+          <input type="checkbox" id="t10-c02" data-topic="10" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">02</span>
+          <span class="lbl">LoRA &amp; QLoRA</span>
+        </label>
+        <label class="item" for="t10-c03">
+          <input type="checkbox" id="t10-c03" data-topic="10" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">03</span>
+          <span class="lbl">PEFT</span>
+        </label>
+        <label class="item" for="t10-c04">
+          <input type="checkbox" id="t10-c04" data-topic="10" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">04</span>
+          <span class="lbl">TRL</span>
+        </label>
+        <label class="item" for="t10-c05">
+          <input type="checkbox" id="t10-c05" data-topic="10" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">05</span>
+          <span class="lbl">DPO &amp; GRPO</span>
+        </label>
+        <label class="item" for="t10-c06">
+          <input type="checkbox" id="t10-c06" data-topic="10" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">06</span>
+          <span class="lbl">Fine-tune vs Baselines</span>
+        </label>
+        <label class="item" for="t10-c07">
+          <input type="checkbox" id="t10-c07" data-topic="10" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">07</span>
+          <span class="lbl">Prefill vs Decode</span>
+        </label>
+        <label class="item" for="t10-c08">
+          <input type="checkbox" id="t10-c08" data-topic="10" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">08</span>
+          <span class="lbl">Quantization</span>
+        </label>
+        <label class="item" for="t10-c09">
+          <input type="checkbox" id="t10-c09" data-topic="10" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">09</span>
+          <span class="lbl">KV Cache Paging</span>
+        </label>
+        <label class="item" for="t10-c10">
+          <input type="checkbox" id="t10-c10" data-topic="10" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">10</span>
+          <span class="lbl">vLLM Serving</span>
+        </label>
+        <label class="item" for="t10-c11">
+          <input type="checkbox" id="t10-c11" data-topic="10" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">11</span>
+          <span class="lbl">p95 Load Testing</span>
+        </label>
+        <label class="item" for="t10-c12">
+          <input type="checkbox" id="t10-c12" data-topic="10" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">12</span>
+          <span class="lbl">Self-host vs API</span>
+        </label>
+        <label class="item" for="t10-c13">
+          <input type="checkbox" id="t10-c13" data-topic="10" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">13</span>
+          <span class="lbl">Semantic Cache Trap</span>
+        </label>
+        <label class="item" for="t10-c14">
+          <input type="checkbox" id="t10-c14" data-topic="10" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">14</span>
+          <span class="lbl">Azure AI Foundry</span>
+        </label>
+        <label class="item" for="t10-c15">
+          <input type="checkbox" id="t10-c15" data-topic="10" />
+          <span class="check" aria-hidden="true"></span>
+          <span class="idx">15</span>
+          <span class="lbl">Azure AI Search</span>
+        </label>
+      </div>
+    </section>
+
+    <footer>
+      AI Engineer Roadmap &middot; 2027 &middot; Progress is saved locally in your browser.
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const KEY = "ai_engineer_roadmap_2027_v1";
+      const checkboxes = Array.from(document.querySelectorAll('input[type="checkbox"]'));
+      const total = checkboxes.length;
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (_) { saved = {}; }
+
+      checkboxes.forEach(cb => {
+        cb.checked = !!saved[cb.id];
+        cb.addEventListener("change", () => {
+          saved[cb.id] = cb.checked;
+          try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (_) {}
+          updateStats();
+        });
+      });
+
+      function updateStats() {
+        const byTopic = {};
+        let done = 0;
+        checkboxes.forEach(cb => {
+          const t = cb.dataset.topic;
+          if (!byTopic[t]) byTopic[t] = { done: 0, total: 0 };
+          byTopic[t].total++;
+          if (cb.checked) {
+            done++;
+            byTopic[t].done++;
+          }
+        });
+        const pct = Math.round((done / total) * 100);
+        document.getElementById("done-total").textContent = done;
+        document.getElementById("done-pct").textContent = pct + "%";
+        document.getElementById("progress-fill").style.width = pct + "%";
+
+        Object.keys(byTopic).forEach(t => {
+          const d = byTopic[t].done, tot = byTopic[t].total;
+          const toc = document.querySelector('[data-topic-count="' + t + '"]');
+          if (toc) toc.textContent = d + "/" + tot;
+          const badge = document.querySelector('[data-topic-badge="' + t + '"]');
+          if (badge) badge.textContent = d + " / " + tot;
+        });
+      }
+
+      document.getElementById("reset-btn").addEventListener("click", () => {
+        if (!confirm("Reset all checked items?")) return;
+        saved = {};
+        checkboxes.forEach(cb => (cb.checked = false));
+        try { localStorage.removeItem(KEY); } catch (_) {}
+        updateStats();
+      });
+
+      updateStats();
+    })();
+  </script>
+</body>
+</html>
